@@ -1,0 +1,87 @@
+{
+  "OrderCreated": {
+    "eventType": "OrderCreated",
+    "description": "Event published when a new order is created",
+    "exchange": "order_events_exchange",
+    "routingKey": "order.created",
+    "queue": "order_created_queue",
+    "schema": {
+      "eventType": {
+        "type": "string",
+        "required": true,
+        "value": "OrderCreated"
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "ISO-8601",
+        "required": true
+      },
+      "payload": {
+        "type": "object",
+        "required": true,
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "UUID v4",
+            "required": true
+          },
+          "userId": {
+            "type": "string",
+            "format": "UUID",
+            "required": true
+          },
+          "items": {
+            "type": "array",
+            "required": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "required": true
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "required": true
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "required": true
+                }
+              }
+            }
+          },
+          "totalAmount": {
+            "type": "number",
+            "minimum": 0,
+            "required": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED"],
+            "required": true
+          }
+        }
+      }
+    },
+    "example": {
+      "eventType": "OrderCreated",
+      "timestamp": "2024-01-15T10:30:45.123Z",
+      "payload": {
+        "orderId": "550e8400-e29b-41d4-a716-446655440000",
+        "userId": "550e8400-e29b-41d4-a716-446655440001",
+        "items": [
+          {
+            "productId": "PROD-001",
+            "quantity": 2,
+            "price": 29.99
+          }
+        ],
+        "totalAmount": 59.98,
+        "status": "PENDING"
+      }
+    }
+  }
+}
